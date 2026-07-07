@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cafe Tamia — Coffee Shop</title>
+    <link rel="icon" type="image/png" href="logo.jpg">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "Inter", sans-serif;
+            background: black; 
+            color: white;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+            height: auto;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* NAVBAR - PUTI */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 32px;
+            background: #ffffff;
+            z-index: 1000;
+            box-shadow: 0 2px 24px rgba(0, 0, 0, 0.25);
+            transition: box-shadow 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            background: #ffffff;
+            box-shadow: 0 4px 36px rgba(0, 0, 0, 0.35);
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 28px;
+            align-items: center;
+        }
+
+        .nav-links li a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: black;
+            font-weight: 500;
+            font-size: 0.95rem;
+            letter-spacing: 0.3px;
+            transition: color 0.2s ease;
+            position: relative;
+        }
+
+        .nav-links li a::after {
+            content: "";
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: black;
+            transition: width 0.25s ease;
+        }
+
+        .nav-links li a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links li a:hover {
+            color: #c8946a;
+        }
+
+        .nav-icon {
+            display: none;
+            width: 20px;
+            text-align: center;
+            margin-right: 10px;
+            color: #2c1810;
+        }
+
+        /* HAMBURGER - left side */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+            padding: 8px 10px;
+            z-index: 1001;
+            background: rgba(255, 255, 255, 0.18);
+            backdrop-filter: blur(8px);
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.10);
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+            order: -1;  /* pushes hamburger to the left */
+            margin-right: auto; /* keeps it left */
+        }
+
+        .hamburger .bar {
+            width: 28px;
+            height: 2.5px;
+            background-color: black;
+            border-radius: 2px;
+            transition: all 0.3s ease;
+            transform-origin: center;
+        }
+
+        .hamburger.active .bar:nth-child(1) {
+            transform: translateY(7.5px) rotate(45deg);
+        }
+
+        .hamburger.active .bar:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active .bar:nth-child(3) {
+            transform: translateY(-7.5px) rotate(-45deg);
+        }
+
+        /* STORY SECTION */
+        .story-section {
+            padding: 100px 0 120px;
+            background: transparent;
+            position: relative;
+        }
+
+        .story-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .story-image {
+            width: 100%;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .story-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            max-height: 450px;
+            object-fit: contain;
+        }
+
+        .story-image:hover {
+            transform: scale(1.01);
+            box-shadow: 0 30px 80px rgba(255, 255, 255, 0.05);
+        }
+
+        .story-text {
+            padding: 8px 0;
+            position: relative;
+        }
+
+        .story-text h2 {
+            font-family: "Playfair Display", serif;
+            font-size: clamp(2rem, 3.6vw, 2.8rem);
+            font-weight: 700;
+            color: #ffffff;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .story-text h2 .accent {
+            color: #c8946a;
+            font-style: italic;
+        }
+
+        .story-text p {
+            font-size: 1.05rem;
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.8;
+            margin-bottom: 18px;
+            font-weight: 350;
+        }
+
+        .order-btn {
+            display: inline-block;
+            margin-top: 18px;
+            padding: 14px 28px;
+            background: #c8946a;
+            color: #fff;
+            font-weight: 600;
+            border-radius: 50px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 24px rgba(200, 148, 106, 0.3);
+        }
+
+        .order-btn:hover {
+            background: #b07d56;
+            transform: translateY(-2px);
+            box-shadow: 0 12px 32px rgba(200, 148, 106, 0.5);
+        }
+
+        /* --- MASCOT UBOS (RIGHT SIDE) - VIDEO REPLACES IMAGE --- */
+        .mascot-ubos {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 30px;
+            padding-right: 10px;
+        }
+
+        .mascot-ubos video {
+            width: 180px;
+            height: auto;
+            border-radius: 12px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+            background: #111;
+            display: block;
+        }
+
+        /* Mobile adjust: sidebar from LEFT */
+        @media (max-width: 768px) {
+            .mascot-ubos video {
+                width: 130px;
+            }
+            .nav-icon {
+                display: inline-block;
+            }
+            .navbar {
+                padding: 14px 20px;
+            }
+            .hamburger {
+                display: flex;
+                order: -1;
+                margin-right: auto;
+            }
+            .nav-links {
+                position: fixed;
+                top: 0;
+                left: -100%;          /* from left side */
+                width: 280px;
+                height: 100vh;
+                background: #ffffff;
+                flex-direction: column;
+                justify-content: center;
+                gap: 24px;
+                padding: 40px 24px;
+                transition: left 0.4s ease;  /* slide from left */
+                box-shadow: 4px 0 24px rgba(0,0,0,0.2);
+            }
+            .nav-links.active {
+                left: 0;              /* open from left */
+            }
+            .nav-links li a {
+                font-size: 0;
+                gap: 0;
+            }
+            .nav-links li a .nav-icon {
+                font-size: 1.4rem;
+                margin-right: 0;
+                color: #2c1810;
+            }
+            .story-grid {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+        }
+
+        /* SOCIAL LINKS – official Facebook blue + Instagram gradient */
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-icon {
+            font-size: 28px;
+            transition: transform 0.3s ease;
+            display: inline-block;
+            line-height: 1;
+        }
+
+        .social-icon:hover {
+            transform: scale(1.15);
+        }
+
+        /* Facebook official blue */
+        .fb-icon i {
+            color: #1877f2; /* official Facebook blue */
+        }
+
+        /* Instagram gradient (official look) */
+        .ig-icon i {
+            background: linear-gradient(
+                45deg,
+                #f09433,
+                #e6683c,
+                #dc2743,
+                #cc2366,
+                #bc1888
+            );
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar" id="navbar">
+        <!-- hamburger on the LEFT side (order -1, margin-right auto) -->
+        <div class="hamburger" id="hamburger">
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+        </div>
+
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html"><i class="fa-solid fa-house nav-icon"></i> Home</a></li>
+            <li><a href="FAQ.html"><i class="fa-solid fa-circle-question nav-icon"></i> FAQ</a></li>
+            <li><a href="Location.html"><i class="fa-solid fa-location-dot nav-icon"></i> Location</a></li>
+            <li><a href="HowToPay.html"><i class="fa-solid fa-credit-card nav-icon"></i> Payment</a></li>
+            <li><a href="ContactUs.html"><i class="fa-solid fa-phone nav-icon"></i> Contact Us</a></li>
+            <li><a href="ShareUsWithYourFriends.html"><i class="fa-solid fa-share-nodes nav-icon"></i> Share Us</a></li>
+        </ul>
+    </nav>
+
+    <section class="story-section" id="story">
+        <div class="container">
+            <div class="story-grid">
+                <div class="story-image">
+                    <img src="RISEANDSHINE.png" alt="Another New Morning" loading="lazy" />
+                    <br>
+
+                    <!-- SOCIAL LINKS: official Facebook blue + Instagram gradient -->
+                    <div class="social-links">
+                        <!-- Facebook – official blue -->
+                        <a href="https://www.facebook.com/profile.php?id=61579058227638" target="_blank" class="social-icon fb-icon">
+                            <i class="fa-brands fa-facebook"></i>
+                        </a>
+
+                        <!-- Instagram – gradient (same as before) -->
+                        <a href="https://www.instagram.com/cafe_tamia?utm_source=ig_web_button_share_sheet&igsh=cjVxbTBzbjdnOGVz" target="_blank" class="social-icon ig-icon">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+                    </div>
+                    <br>
+                    <a href="OrderHereandOrderSummary.html" class="order-btn">
+                        Order Here
+                    </a>
+                </div>
+
+                <div class="story-text">
+                    <h2>Coffee that brings<br /><span class="accent">people together.</span></h2>
+                    <p>Coffee has a unique way of bringing people together. It starts conversations, creates memories, and turns ordinary moments into something special.</p>
+                    <p>At Cafe Tamia, we are committed to serving quality coffee and exceptional customer care in every interaction. Every drink is prepared with dedication, every guest is welcomed with sincerity, and every visit is valued.</p>
+                    <p>Whether you're here for your daily favorite or discovering something new, we hope you'll find comfort, connection, and a place worth returning to.</p>
+                    <p>Because great coffee should feel personal.</p>
+                    <br>
+                    <p>P.S. This is the official website of Cafe Tamia.</p>
+
+                    <!-- MASCOT: MP4 video -->
+                    <div class="mascot-ubos">
+                        <video autoplay loop muted playsinline>
+                            <source src="mascot.mp4" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+
+        function toggleMenu() {
+            navLinks.classList.toggle('active');
+            hamburger.classList.toggle('active');
+            document.body.style.overflow = navLinks.classList.contains('active') ? 'hidden' : '';
+        }
+
+        hamburger.addEventListener('click', toggleMenu);
+
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                hamburger.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+        });
+
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 40) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+    </script>
+
+</body>
+</html>
